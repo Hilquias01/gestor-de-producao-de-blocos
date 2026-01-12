@@ -1,0 +1,187 @@
+/* ================================
+   RESPONSIVE - Mobile First
+   ================================ */
+
+/* Tablet (480px+) */
+@media (min-width: 480px) {
+    .nav-btn .label {
+        display: inline;
+    }
+
+    .nav-btn {
+        flex-direction: row;
+        padding: var(--spacing-md) var(--spacing-md);
+    }
+
+    .nav-btn .icon {
+        font-size: var(--font-size-lg);
+    }
+
+    .main-content {
+        padding: var(--spacing-lg);
+    }
+
+    .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .nav-menu {
+        flex: 1;
+        overflow-x: visible;
+        justify-content: center;
+        padding-bottom: 0;
+    }
+
+    .nav-btn {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .main-content {
+        padding: var(--spacing-xl);
+    }
+
+    .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .btn-group {
+        flex-direction: row;
+    }
+
+    .btn-group .btn {
+        flex: auto;
+        width: auto;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+    }
+
+    .form-row .form-group {
+        margin-bottom: 0;
+    }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+    .logo {
+        font-size: var(--font-size-3xl);
+    }
+
+    .header {
+        padding: var(--spacing-lg);
+    }
+
+    .main-content {
+        padding: var(--spacing-2xl);
+    }
+
+    .form-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Desktop Grande (1280px+) */
+@media (min-width: 1280px) {
+    .main-content {
+        max-width: 1400px;
+    }
+
+    .form-row {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ================================
+   PORTRAIT vs LANDSCAPE
+   ================================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .header {
+        padding: var(--spacing-sm);
+    }
+
+    .logo {
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .main-content {
+        padding: var(--spacing-md);
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+}
+
+/* ================================
+   PRINT
+   ================================ */
+
+@media print {
+    .nav-menu,
+    .btn,
+    .modal {
+        display: none !important;
+    }
+
+    .card {
+        page-break-inside: avoid;
+    }
+}
+
+/* ================================
+   ACESSIBILIDADE
+   ================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-light: #111827;
+        --bg-white: #1f2937;
+        --text-dark: #f3f4f6;
+        --text-gray: #d1d5db;
+        --border-light: #374151;
+    }
+
+    .card,
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        background-color: var(--bg-white);
+        color: var(--text-dark);
+    }
+}
