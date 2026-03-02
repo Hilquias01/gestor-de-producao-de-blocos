@@ -21,13 +21,24 @@ if %errorlevel% equ 0 (
 echo.
 
 REM Teste Frontend
-echo 🧪 Testando Frontend (localhost:3000)...
-curl -s http://localhost:3000 > nul 2>&1
+set FRONTEND_PORT=3000
+set FRONTEND_DESC=Frontend (Legacy)
+if exist gestor-blocos-frontend\\package.json (
+  set FRONTEND_PORT=4200
+  set FRONTEND_DESC=Frontend (Angular)
+)
+
+echo 🧪 Testando %FRONTEND_DESC% (localhost:%FRONTEND_PORT%)...
+curl -s http://localhost:%FRONTEND_PORT% > nul 2>&1
 if %errorlevel% equ 0 (
-  echo ✅ Frontend está RODANDO
+  echo ✅ %FRONTEND_DESC% está RODANDO
 ) else (
-  echo ❌ Frontend NÃO está rodando
-  echo    Execute: cd frontend ^&^& python -m http.server 3000
+  echo ❌ %FRONTEND_DESC% NÃO está rodando
+  if "%FRONTEND_PORT%"=="4200" (
+    echo    Execute: cd gestor-blocos-frontend ^&^& npm start
+  ) else (
+    echo    Execute: cd frontend ^&^& python -m http.server 3000
+  )
 )
 
 echo.
@@ -41,14 +52,14 @@ for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /C:"IPv4"') do (
 :got_ip
 set IP=%TMPIP: =%
 echo ✅ IP encontrado: %IP%
-echo    Acesso no celular: http://%IP%:3000
+echo    Acesso no celular: http://%IP%:%FRONTEND_PORT%
 
 echo.
 echo ═══════════════════════════════════════════════════════════
 echo 📱 RESUMO:
 echo.
-echo Computador:  http://localhost:3000
-echo Celular:     http://%IP%:3000
+echo Computador:  http://localhost:%FRONTEND_PORT%
+echo Celular:     http://%IP%:%FRONTEND_PORT%
 echo Backend:     http://localhost:8080
 echo.
 echo ═══════════════════════════════════════════════════════════
