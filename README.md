@@ -2,28 +2,28 @@
 
 ![Gestor de Blocos](https://img.shields.io/badge/Status-Production%20Ready-green) ![Version](https://img.shields.io/badge/Version-1.0-blue) ![License](https://img.shields.io/badge/License-MIT-orange)
 
-**Sistema de gestão de produção de blocos de concreto** com backend Spring Boot 3.5.9 e frontend vanilla JavaScript mobile-first.
+**Sistema de gestão de produção de blocos de concreto** com backend Spring Boot 3.5.9 e frontend **Angular 21** (standalone) responsivo.
 
 ## 📋 Resumo Executivo
 
 Um **sistema completo, pronto para produção** que gerencia operações de manufatura de blocos de concreto, permitindo rastreamento de produção, presença de funcionários, manutenção de máquinas, inventário de materiais e condições climáticas.
 
 **Características-Chave:**
-- ✅ **Zero Frameworks**: Frontend em HTML + CSS + JavaScript puro
-- ✅ **Mobile-Ready**: Funciona em celular sem instalação (basta abrir no navegador)
+- ✅ **Frontend Angular 21**: Componentes standalone + TypeScript
+- ✅ **Mobile-Ready**: Interface responsiva (celular/tablet/desktop)
 - ✅ **REST API Completa**: 40+ endpoints documentados
 - ✅ **Validação Automática**: Validação em nível de campo no backend
 - ✅ **CRUD Completo**: Criar, ler, atualizar, deletar em todos os módulos
 - ✅ **Responsivo**: Otimizado para mobile, tablet e desktop
-- ✅ **Fácil Deploy**: Backend em Spring Boot, frontend é apenas arquivos estáticos
+- ✅ **Fácil Deploy**: Backend em Spring Boot + frontend build (arquivos estáticos)
 
 ## 🏗️ Arquitetura do Sistema
 
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    Frontend (Celular)                    │
-│           HTML/CSS/JavaScript Vanilla                     │
-│  http://localhost:3000 ou http://seu-servidor/frontend  │
+│           Angular 21 + TypeScript                         │
+│               http://localhost:4200                       │
 └────────────────┬────────────────────────────────────────┘
                  │ HTTP/REST
                  ↓
@@ -65,35 +65,20 @@ gestor-blocos-backend/
 │   │   ├── material/                 # Module: Material
 │   │   ├── relatorios/               # Module: Relatórios
 │   │   ├── exception/                # Global error handling
-│   │   └── DemoApplication.java      # Main class
+│   │   └── BackendApplication.java    # Main class
 │   ├── src/test/java/                # Unit tests
 │   ├── pom.xml                       # Maven dependencies
 │   ├── application.properties        # Configuration
 │   └── README.md                     # Backend docs
 │
-├── frontend/                         # Vanilla JavaScript UI
-│   ├── index.html                    # Main page
-│   ├── css/
-│   │   ├── styles.css                # Global styles
-│   │   ├── responsive.css            # Responsive design
-│   │   └── components.css            # Component styles
-│   ├── js/
-│   │   ├── config.js                 # Configuration
-│   │   ├── api.js                    # REST client
-│   │   ├── app.js                    # App shell
-│   │   ├── components/
-│   │   │   ├── dashboard.js          # Dashboard
-│   │   │   ├── attendance.js         # Presença
-│   │   │   ├── producao.js           # Produção
-│   │   │   └── clima.js              # Clima, Manutenção, Material, Relatórios
-│   │   └── utils/
-│   │       ├── date.js               # Date utilities
-│   │       ├── format.js             # Format utilities
-│   │       └── validation.js         # Validation utilities
-│   ├── test-api.bat                  # API test script
-│   ├── populate-data.bat             # Populate test data
-│   ├── README.md                     # Frontend docs
-│   └── .gitignore
+├── gestor-blocos-frontend/            # Frontend Angular 21
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── components/            # Páginas (dashboard + módulos)
+│   │   │   └── services/api.service.ts# Cliente HTTP (REST)
+│   │   └── styles.css                 # Estilos globais
+│   ├── package.json                   # Scripts npm
+│   └── README.md                      # Docs do frontend
 │
 └── README.md                         # This file
 ```
@@ -104,7 +89,7 @@ gestor-blocos-backend/
 
 - **Java 17 JDK** (baixe em https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
 - **Maven 3.6+** (ou use `./mvnw` incluído)
-- **Python 3.6+** (para servir frontend)
+- **Node.js 18+** (recomendado) + **npm**
 - **cURL** (para testes da API)
 
 ### 1. Iniciar Backend
@@ -122,53 +107,38 @@ mvnw spring-boot:run
 # H2 Console: http://localhost:8080/h2-console
 ```
 
-### 2. Iniciar Frontend
+### 2. Iniciar Frontend (Angular)
 
 ```bash
-cd frontend
+cd gestor-blocos-frontend
 
-# Python 3
-python -m http.server 3000
-
-# Ou Node.js
-npx http-server -p 3000
+npm install
+npm start -- --host 0.0.0.0 --port 4200
 ```
 
-Acesse em seu navegador: **http://localhost:3000**
+Acesse em seu navegador: **http://localhost:4200**
 
-### 3. Popular Dados de Teste
+### 3. Iniciar Tudo (Windows, recomendado)
 
+Execute na raiz do projeto:
 ```bash
-cd frontend
-
-# Windows
-populate-data.bat
-
-# Linux/Mac
-bash populate-data.sh
+start-all.bat
 ```
 
 ## 📱 Usando no Celular
 
-### Opção 1: Arquivo Local
-1. Copie a pasta `frontend/` para seu celular
-2. Abra `index.html` no navegador do celular
-3. Altere `API_URL` em `js/config.js` para seu servidor backend
+### Opção 1: Wi‑Fi (desenvolvimento)
+1. Inicie com `start-all.bat` (ou `npm start -- --host 0.0.0.0 --port 4200` no frontend)
+2. No celular (mesma rede), acesse: `http://<seu-ip>:4200`
+3. Para o celular acessar a API, evite `localhost` no `API_URL` (ajuste em `gestor-blocos-frontend/src/app/services/api.service.ts`)
 
-### Opção 2: Servidor de Rede
-```bash
-# No computador com backend rodando:
-cd frontend
-python -m http.server 3000
-
-# No celular:
-# Acesse http://<seu-ip-do-computador>:3000
-```
-
-### Opção 3: Produção
-1. Copie a pasta `frontend/` para seu servidor web (Apache, Nginx, etc)
-2. Altere `API_URL` em `js/config.js` para seu backend em produção
-3. Acesse via HTTPS em `https://seu-dominio.com`
+### Opção 2: Produção
+1. Build do frontend:
+   - `cd gestor-blocos-frontend`
+   - `npm install`
+   - `npm run build`
+2. Publique a pasta `dist/gestor-blocos-frontend/` em um servidor web (Nginx/Apache)
+3. Configure o `API_URL` para apontar para o backend em produção
 
 ## 🔌 API REST
 
@@ -305,7 +275,7 @@ Todos os campos obrigatórios são validados no backend:
 
 ### Credenciais H2
 ```
-JDBC URL: jdbc:h2:mem:testdb
+JDBC URL: jdbc:h2:mem:gestorblocos
 User: sa
 Password: (deixar em branco)
 ```
@@ -325,13 +295,11 @@ O banco é criado automaticamente com as seguintes tabelas:
 ### Testes da API
 
 ```bash
-cd frontend
+# Exemplo (listar funcionários)
+curl http://localhost:8080/api/funcionarios
 
-# Windows
-test-api.bat
-
-# Linux/Mac
-bash test-api.sh
+# Exemplo (listar produções)
+curl http://localhost:8080/api/producoes
 ```
 
 ### Testes Unitários (Backend)
@@ -344,21 +312,23 @@ mvnw test
 ## 📚 Documentação
 
 - **Backend**: Ver [backend/README.md](backend/README.md)
-- **Frontend**: Ver [frontend/README.md](frontend/README.md)
+- **Frontend (Angular)**: Ver [gestor-blocos-frontend/README.md](gestor-blocos-frontend/README.md)
+- **Setup Angular**: Ver [ANGULAR_SETUP.md](ANGULAR_SETUP.md)
+- **Checkout/Funções**: Ver [CHECKOUT_DO_SISTEMA.md](CHECKOUT_DO_SISTEMA.md)
 
 ## 🛠️ Troubleshooting
 
 ### Frontend não conecta ao backend
 
 1. Verifique se backend está rodando: `curl http://localhost:8080/api/attendances`
-2. Verifique `API_URL` em `frontend/js/config.js`
+2. Verifique `API_URL` em `gestor-blocos-frontend/src/app/services/api.service.ts`
 3. Verifique CORS habilitado (já está no código)
 
 ### Dados não aparecem no frontend
 
-1. Popule dados: `frontend/populate-data.bat`
-2. Verifique console (F12) para erros JavaScript
-3. Verifique aba Network (F12) para erros HTTP
+1. Verifique console (F12) para erros JavaScript
+2. Verifique aba Network (F12) para erros HTTP
+3. Confirme o `API_URL` (evite `localhost` se estiver acessando pelo celular)
 
 ### Erro de validação ao criar registro
 
@@ -395,15 +365,20 @@ docker build -t gestor-blocos .
 docker run -p 8080:8080 gestor-blocos
 ```
 
-### Produção - Frontend
+### Produção - Frontend (Angular)
 
 ```bash
-# Copiar pasta frontend para servidor web
-cp -r frontend/* /var/www/html/
+cd gestor-blocos-frontend
 
-# Alterar API_URL em js/config.js para seu servidor
-sed -i "s|localhost:8080|seu-servidor.com|g" /var/www/html/js/config.js
+# Build
+npm ci
+npm run build
+
+# Publique a pasta:
+# dist/gestor-blocos-frontend/
 ```
+
+Em produção, ajuste o `API_URL` em `gestor-blocos-frontend/src/app/services/api.service.ts` para o endereço do backend.
 
 ## 📊 Módulos de Negócio
 
@@ -507,14 +482,14 @@ MIT License - veja LICENSE file para detalhes
 ## ✨ Créditos
 
 - **Backend**: Spring Boot 3.5.9, Java 17, Spring Data JPA
-- **Frontend**: HTML5, CSS3, JavaScript ES6+
+- **Frontend**: Angular 21, TypeScript
 - **Database**: H2 In-Memory Database
-- **Build**: Maven
+- **Build**: Maven + npm (Angular CLI)
 
 ---
 
 **Versão**: 1.0.0  
-**Última Atualização**: Janeiro 2024  
+**Última Atualização**: 2026-03-02  
 **Status**: ✅ Production Ready
 
-🎉 **Pronto para usar!** Abra `http://localhost:3000` no seu navegador!
+🎉 **Pronto para usar!** Abra `http://localhost:4200` no seu navegador!

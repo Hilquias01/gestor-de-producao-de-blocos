@@ -5,26 +5,31 @@
 🎯 PARA INICIAR TUDO COM 1 CLIQUE:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   Duplo-clique em: start-all.bat
+  (Auto-detecta Angular e usa a porta 4200)
+
+  Se quiser forçar Angular:
+  Duplo-clique em: start-all-angular.bat
   
   Isso vai iniciar:
   ✅ Backend (Spring Boot) na porta 8080
-  ✅ Frontend (HTTP Server) na porta 3000
+  ✅ Frontend na porta 4200 (Angular) ou 3000 (Legacy)
 
 
 📱 ACESSO NO COMPUTADOR:
 ━━━━━━━━━━━━━━━━━━━━━━━
-  URL: http://localhost:3000
+  URL (Angular): http://localhost:4200
+  URL (Legacy):  http://localhost:3000
   
   Ou copie e cole no navegador:
-  http://localhost:3000
+  http://localhost:4200
 
 
 📱 ACESSO NO CELULAR (WiFi):
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  IP DO SEU COMPUTADOR: 192.168.2.166
+  O script mostra o IP automaticamente (ex.: 192.168.1.100)
   
   No celular, acesse:
-  http://192.168.2.166:3000
+  http://[SEU-IP]:4200
   
   ⚠️ Certifique-se de:
   ✓ Celular conectado na WiFi
@@ -52,7 +57,8 @@
   Detalhado:      README.md
   Celular:        CELULAR_ACESSO.md
   Backend:        backend/README.md
-  Frontend:       frontend/README.md
+  Frontend:       gestor-blocos-frontend/README.md
+  Setup Angular:   ANGULAR_SETUP.md
 
 
 ❌ NÃO FUNCIONA?
