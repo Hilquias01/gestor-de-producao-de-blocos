@@ -1,0 +1,73 @@
+<div class="container">
+  <div class="header">
+    <h1>Clima</h1>
+    <button (click)="openForm()" class="btn btn-primary">+ Registrar Clima</button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editingId ? 'Editar' : 'Nova' }} Condição Climática</h2>
+        <button class="btn-close" (click)="closeForm()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" [(ngModel)]="formData.data" class="form-control" placeholder="Selecione a data" required>
+        </div>
+        <div class="form-group">
+          <label>Condição Manhã *</label>
+          <select [(ngModel)]="formData.condicaoManha" class="form-control" required>
+            <option value="" disabled>Selecione uma condição...</option>
+            <option *ngFor="let cond of CONFIG.CONDICOES_CLIMA" [value]="cond">{{ cond }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Condição Tarde *</label>
+          <select [(ngModel)]="formData.condicaoTarde" class="form-control" required>
+            <option value="" disabled>Selecione uma condição...</option>
+            <option *ngFor="let cond of CONFIG.CONDICOES_CLIMA" [value]="cond">{{ cond }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Temperatura (°C)</label>
+          <input type="number" [(ngModel)]="formData.temperatura" class="form-control" placeholder="Ex: 25" step="0.1" min="-50" max="60">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="closeForm()" class="btn btn-secondary">Cancelar</button>
+        <button (click)="saveClima()" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading" class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Manhã</th>
+          <th>Tarde</th>
+          <th>Temperatura</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of climas">
+          <td>{{ item.data }}</td>
+          <td>{{ item.condicaoManha }}</td>
+          <td>{{ item.condicaoTarde }}</td>
+          <td>{{ item.temperatura }}°C</td>
+          <td>
+            <button (click)="openForm(item)" class="btn btn-sm btn-info">Editar</button>
+            <button (click)="deleteClima(item.id)" class="btn btn-sm btn-danger">Deletar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+</div>

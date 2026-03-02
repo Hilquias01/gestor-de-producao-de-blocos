@@ -1,0 +1,76 @@
+<div class="container">
+  <div class="header">
+    <h1>Manutenção</h1>
+    <button (click)="openForm()" class="btn btn-primary">+ Nova Manutenção</button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editingId ? 'Editar' : 'Nova' }} Manutenção</h2>
+        <button class="btn-close" (click)="closeForm()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Máquina *</label>
+          <input type="text" [(ngModel)]="formData.maquina" class="form-control" placeholder="Nome da máquina" required>
+        </div>
+        <div class="form-group">
+          <label>Descrição *</label>
+          <textarea [(ngModel)]="formData.descricao" class="form-control" placeholder="Descreva o problema ou manutenção necessária" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" [(ngModel)]="formData.data" class="form-control" placeholder="Selecione a data" required>
+        </div>
+        <div class="form-group">
+          <label>Valor (R$) *</label>
+          <input type="number" [(ngModel)]="formData.valor" class="form-control" placeholder="0.00" step="0.01" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Status *</label>
+          <select [(ngModel)]="formData.status" class="form-control" required>
+            <option value="" disabled>Selecione um status...</option>
+            <option *ngFor="let status of CONFIG.STATUS_MANUTENCAO" [value]="status">{{ status }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="closeForm()" class="btn btn-secondary">Cancelar</button>
+        <button (click)="saveManutencao()" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading" class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Máquina</th>
+          <th>Descrição</th>
+          <th>Data</th>
+          <th>Valor</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of manutencoes">
+          <td>{{ item.maquina }}</td>
+          <td>{{ item.descricao }}</td>
+          <td>{{ item.data }}</td>
+          <td>R$ {{ item.valor }}</td>
+          <td><span class="badge" [style.backgroundColor]="getStatusColor(item.status)">{{ item.status }}</span></td>
+          <td>
+            <button (click)="openForm(item)" class="btn btn-sm btn-info">Editar</button>
+            <button (click)="deleteManutencao(item.id)" class="btn btn-sm btn-danger">Deletar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+</div>

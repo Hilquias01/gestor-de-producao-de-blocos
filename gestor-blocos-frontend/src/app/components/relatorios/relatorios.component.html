@@ -1,0 +1,97 @@
+<div class="container">
+  <div class="header">
+    <h1>Relatórios</h1>
+    <div class="actions">
+      <button (click)="exportarPDF()" class="btn btn-info">📄 PDF</button>
+      <button (click)="exportarCSV()" class="btn btn-info">📊 CSV</button>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div class="card report-card">
+    <div class="grid grid-2">
+      <div class="form-group">
+        <label>Tipo de relatório</label>
+        <select [(ngModel)]="reportType" class="form-control">
+          <option value="presenca">Presença (resumo)</option>
+          <option value="producao_total">Produção (total)</option>
+          <option value="producao_turno">Produção (por turno)</option>
+          <option value="produtividade">Produtividade (produção ÷ presença)</option>
+          <option value="dias_baixa_presenca">Dias com baixa presença</option>
+          <option value="dias_baixa_producao">Dias com baixa produção</option>
+          <option value="problemas_combinados">Dias com problemas combinados</option>
+          <option value="funcionario">Funcionário (resumo)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Período</label>
+        <div class="date-range">
+          <input type="date" [(ngModel)]="inicio" class="form-control" required>
+          <span class="date-sep">até</span>
+          <input type="date" [(ngModel)]="fim" class="form-control" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-3" *ngIf="reportType === 'producao_turno'">
+      <div class="form-group">
+        <label>Turno</label>
+        <select [(ngModel)]="turno" class="form-control">
+          <option *ngFor="let t of CONFIG.TURNOS" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-3" *ngIf="reportType === 'dias_baixa_presenca'">
+      <div class="form-group">
+        <label>% faltas (limite)</label>
+        <input type="number" [(ngModel)]="percentual" class="form-control" step="0.05" min="0" max="1">
+      </div>
+    </div>
+
+    <div class="grid grid-3" *ngIf="reportType === 'dias_baixa_producao'">
+      <div class="form-group">
+        <label>Quantidade mínima</label>
+        <input type="number" [(ngModel)]="quantidade" class="form-control" step="1" min="0">
+      </div>
+    </div>
+
+    <div class="grid grid-3" *ngIf="reportType === 'problemas_combinados'">
+      <div class="form-group">
+        <label>% faltas (limite)</label>
+        <input type="number" [(ngModel)]="percentualFaltas" class="form-control" step="0.05" min="0" max="1">
+      </div>
+      <div class="form-group">
+        <label>Produção mínima</label>
+        <input type="number" [(ngModel)]="producaoMin" class="form-control" step="1" min="0">
+      </div>
+    </div>
+
+    <div class="grid grid-2" *ngIf="reportType === 'funcionario'">
+      <div class="form-group">
+        <label>Nome do funcionário</label>
+        <input type="text" [(ngModel)]="nomeFuncionario" class="form-control" placeholder="Ex: João">
+      </div>
+    </div>
+
+    <div class="report-actions">
+      <button (click)="runReport()" class="btn btn-primary">Gerar relatório</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+
+  <div *ngIf="!loading && result !== null" class="card report-result">
+    <h2>Resultado</h2>
+
+    <div *ngIf="isArray(result)">
+      <ul class="result-list">
+        <li *ngFor="let item of result">{{ item }}</li>
+      </ul>
+    </div>
+
+    <pre *ngIf="!isArray(result)" class="result-json">{{ toPrettyJson(result) }}</pre>
+  </div>
+</div>

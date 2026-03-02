@@ -1,0 +1,70 @@
+<div class="producao-container">
+  <div class="header">
+    <h1>Produção</h1>
+    <button (click)="openForm()" class="btn btn-primary">+ Nova Produção</button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editingId ? 'Editar' : 'Nova' }} Produção</h2>
+        <button class="btn-close" (click)="closeForm()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" [(ngModel)]="formData.data" class="form-control" placeholder="Selecione a data" required>
+        </div>
+        <div class="form-group">
+          <label>Quantidade *</label>
+          <input type="number" [(ngModel)]="formData.quantidade" class="form-control" placeholder="Quantidade de blocos" min="1" required>
+        </div>
+        <div class="form-group">
+          <label>Turno *</label>
+          <select [(ngModel)]="formData.turno" class="form-control" required>
+            <option value="" disabled>Selecione um turno...</option>
+            <option *ngFor="let turno of CONFIG.TURNOS" [value]="turno">{{ turno }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Observações</label>
+          <textarea [(ngModel)]="formData.observacoes" class="form-control" placeholder="Adicione observações (opcional)"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="closeForm()" class="btn btn-secondary">Cancelar</button>
+        <button (click)="saveProducao()" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading" class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Quantidade</th>
+          <th>Turno</th>
+          <th>Observações</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of producoes">
+          <td>{{ item.data }}</td>
+          <td>{{ item.quantidade }}</td>
+          <td>{{ item.turno }}</td>
+          <td>{{ item.observacoes }}</td>
+          <td>
+            <button (click)="openForm(item)" class="btn btn-sm btn-info">Editar</button>
+            <button (click)="deleteProducao(item.id)" class="btn btn-sm btn-danger">Deletar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+</div>

@@ -1,0 +1,6 @@
+@import './../../styles-shared.css';
+
+.container { padding: 1rem 0; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.header h1 { margin: 0; font-size: 2rem; }
+.badge { padding: 0.25rem 0.75rem; border-radius: 20px; color: white; font-size: 0.875rem; }

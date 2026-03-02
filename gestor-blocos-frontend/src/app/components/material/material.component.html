@@ -1,0 +1,79 @@
+<div class="container">
+  <div class="header">
+    <h1>Material</h1>
+    <button (click)="openForm()" class="btn btn-primary">+ Novo Material</button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editingId ? 'Editar' : 'Novo' }} Material</h2>
+        <button class="btn-close" (click)="closeForm()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Tipo *</label>
+          <select [(ngModel)]="formData.tipo" class="form-control" required>
+            <option value="" disabled>Selecione um tipo...</option>
+            <option *ngFor="let tipo of CONFIG.TIPOS_MATERIAL" [value]="tipo">{{ tipo }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantidade *</label>
+          <input type="number" [(ngModel)]="formData.quantidade" class="form-control" placeholder="Quantidade atual" min="0.0001" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Unidade *</label>
+          <input type="text" [(ngModel)]="formData.unidade" class="form-control" placeholder="Ex: kg, litros, m3, sacos" required>
+        </div>
+        <div class="form-group">
+          <label>Mínimo (alerta) *</label>
+          <input type="number" [(ngModel)]="formData.minimo" class="form-control" placeholder="Quantidade mínima para alerta" min="0.0001" step="0.01" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="closeForm()" class="btn btn-secondary">Cancelar</button>
+        <button (click)="saveMaterial()" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading" class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Quantidade</th>
+          <th>Unidade</th>
+          <th>Mínimo</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of materiais">
+          <td>{{ item.tipo }}</td>
+          <td>{{ item.quantidade }}</td>
+          <td>{{ item.unidade }}</td>
+          <td>{{ item.minimo }}</td>
+          <td>
+            <span
+              class="badge"
+              [style.backgroundColor]="item.quantidade < item.minimo ? '#ef4444' : '#10b981'"
+            >
+              {{ item.quantidade < item.minimo ? 'Abaixo do mínimo' : 'OK' }}
+            </span>
+          </td>
+          <td>
+            <button (click)="openForm(item)" class="btn btn-sm btn-info">Editar</button>
+            <button (click)="deleteMaterial(item.id)" class="btn btn-sm btn-danger">Deletar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+</div>

@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="header">
+    <h1>Presença</h1>
+    <button (click)="openForm()" class="btn btn-primary">+ Registrar</button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editingId ? 'Editar' : 'Nova' }} Presença</h2>
+        <button class="btn-close" (click)="closeForm()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Funcionário *</label>
+          <select [(ngModel)]="formData.employeeName" class="form-control" required>
+            <option value="" disabled>Selecione um funcionário...</option>
+            <option *ngFor="let f of funcionarios" [value]="f.nome">{{ f.nome }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" [(ngModel)]="formData.date" class="form-control" placeholder="Selecione a data" required>
+        </div>
+        <div class="form-group">
+          <label>Status *</label>
+          <select [(ngModel)]="formData.status" class="form-control" required>
+            <option value="" disabled>Selecione um status...</option>
+            <option *ngFor="let status of CONFIG.STATUS_ATTENDANCE" [value]="status">{{ status }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="closeForm()" class="btn btn-secondary">Cancelar</button>
+        <button (click)="saveAttendance()" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading" class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Data</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of attendances">
+          <td>{{ item.employeeName }}</td>
+          <td>{{ item.date }}</td>
+          <td><span class="badge" [style.backgroundColor]="getStatusColor(item.status)">{{ item.status }}</span></td>
+          <td>
+            <button (click)="openForm(item)" class="btn btn-sm btn-info">Editar</button>
+            <button (click)="deleteAttendance(item.id)" class="btn btn-sm btn-danger">Deletar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+</div>

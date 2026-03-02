@@ -1,0 +1,30 @@
+<div class="dashboard-container" *ngIf="!loading">
+  <h1>Dashboard</h1>
+  
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Produções</h3>
+      <p class="stat-value">{{ stats.totalProducoes }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Funcionários</h3>
+      <p class="stat-value">{{ stats.totalFuncionarios }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Materiais</h3>
+      <p class="stat-value">{{ stats.totalMateriais }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Manutenções</h3>
+      <p class="stat-value">{{ stats.totalManutencoes }}</p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">
+  <p>Carregando...</p>
+</div>

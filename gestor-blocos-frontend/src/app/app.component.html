@@ -1,0 +1,21 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      🧱 {{ title }}
+    </div>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0)" (click)="navigate('dashboard')" [class.active]="isActive('dashboard')">Dashboard</a></li>
+      <li><a href="javascript:void(0)" (click)="navigate('producao')" [class.active]="isActive('producao')">Produção</a></li>
+      <li><a href="javascript:void(0)" (click)="navigate('funcionario')" [class.active]="isActive('funcionario')">Funcionários</a></li>
+      <li><a href="javascript:void(0)" (click)="navigate('attendance')" [class.active]="isActive('attendance')">Presença</a></li>
+      <li><a href="javascript:void(0)" (click)="navigate('material')" [class.active]="isActive('material')">Material</a></li>
+      <li><a href="javascript:void(0)" (click)="navigate('manutencao')" [class.active]="isActive('manutencao')">Manutenção</a></li>
+      <li><a href="javascript:void(0)" (click)="navigate('clima')" [class.active]="isActive('clima')">Clima</a></li>
+      <li><a href="javascript:void(0)" (click)="navigate('relatorios')" [class.active]="isActive('relatorios')">Relatórios</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

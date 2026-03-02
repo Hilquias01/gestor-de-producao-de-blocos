@@ -1,0 +1,27 @@
+@import './../../styles-shared.css';
+
+.container { padding: 1rem 0; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.header h1 { margin: 0; font-size: 2rem; }
+.actions { display: flex; gap: 1rem; }
+.btn-info { background-color: #3b82f6; color: white; }
+
+.report-card { margin-bottom: 1rem; }
+
+.date-range { display: flex; align-items: center; gap: 0.5rem; }
+.date-sep { color: #6b7280; font-size: 0.9rem; }
+
+.report-actions { display: flex; justify-content: flex-end; margin-top: 1rem; }
+
+.report-result h2 { margin: 0 0 1rem 0; }
+.result-json {
+  background: #0b1220;
+  color: #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow: auto;
+  max-height: 420px;
+  font-size: 0.9rem;
+}
+
+.result-list { margin: 0; padding-left: 1.25rem; }
